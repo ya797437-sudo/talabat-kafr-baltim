@@ -155,6 +155,22 @@
   <script src="./config.js"></script>
   <script src="./data.js"></script>
   <script src="./cloud.js"></script>
-  <script src="./app.js"></script>
+  <script src="./app.js"></script><script>
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-view="admin"],[data-view="driver"]');
+  if(!b) return;
+  if(sessionStorage.getItem('unlocked') === '1') return;
+  e.preventDefault();
+  e.stopPropagation();
+  e.stopImmediatePropagation();
+  var p = prompt('ادخل كود القفل');
+  if(p === '012229'){
+    sessionStorage.setItem('unlocked','1');
+    b.click();
+  } else if(p !== null){
+    alert('الكود غلط');
+  }
+}, true);
+</script>
 </body>
 </html>
