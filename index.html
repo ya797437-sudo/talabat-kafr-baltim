@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff5a00" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="طلبات كفر الشيخ" />
+  <title>طلبات كفر الشيخ وبلطيم | توصيل طعام وسوبرماركت وصيدليات</title>
+  <meta name="description" content="تطبيق طلبات كفر الشيخ وبلطيم لتوصيل المطاعم والمشويات والسوبرماركت والصيدليات والحلويات مع لوحة تحكم كاملة للمالك وشاشة كابتن التوصيل." />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ff5a00'/%3E%3Cpath d='M42 32H22m8-8-8 8 8 8' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Persistent Brand & Role Switcher Header -->
+    <header class="app-header" id="appHeader">
+      <div class="container header-inner">
+        <div class="brand-group">
+          <button type="button" class="brand-btn" id="brandHomeBtn" aria-label="العودة للرئيسية">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/>
+                <path d="M12 5l7 7-7 7"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <strong id="headerBrandName">طلبات كفر الشيخ وبلطيم</strong>
+              <small id="headerBrandSub">أسرع توصيل في قلب الدلتا والمصيف</small>
+            </span>
+          </button>
+
+          <button type="button" class="location-pill" id="locationSelectorBtn" title="تغيير المنطقة">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="currentZoneLabel">كفر الشيخ - وسط البلد</span>
+            <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+
+        <nav class="role-tabs" aria-label="تبديل وضع التشغيل">
+          <button type="button" class="role-tab active" data-view="customer" id="tabCustomer">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span>العميل</span>
+          </button>
+          <button type="button" class="role-tab" data-view="orders" id="tabMyOrders">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>طلباتي</span>
+            <span class="badge-dot hidden" id="activeOrdersBadge">0</span>
+          </button>
+          <button type="button" class="role-tab" data-view="admin" id="tabAdmin">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            <span>الإدارة</span>
+          </button>
+          <button type="button" class="role-tab" data-view="driver" id="tabDriver">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
+            <span>المندوب</span>
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="icon-pill-btn" id="openAccountBtn" aria-label="حسابي والإعدادات" title="حسابي">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </button>
+          <button type="button" class="cart-btn" id="openCartBtn" aria-label="سلة المشتريات">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="cart-btn-label">السلة</span>
+            <span class="cart-count" id="headerCartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Content -->
+    <main id="mainContent" class="main-content"></main>
+
+    <!-- Floating Mobile Cart Bar -->
+    <button type="button" class="floating-cart-bar hidden" id="floatingCartBar">
+      <div class="floating-cart-left">
+        <span class="floating-cart-qty" id="floatingCartQty">0</span>
+        <span>عرض السلة وإتمام الطلب</span>
+      </div>
+      <strong id="floatingCartTotal">0 ج.م</strong>
+    </button>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="التنقل السريع">
+      <button type="button" class="mobile-nav-btn active" data-view="customer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>الرئيسية</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-view="orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>طلباتي</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-view="admin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>الإدارة</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-view="driver">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
+        <span>المندوب</span>
+      </button>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong id="footerBrandName">طلبات كفر الشيخ وبلطيم</strong>
+          <p>منصة التوصيل المحلية الشاملة لمدينة كفر الشيخ ومصيف بلطيم — إدارة وتشغيل كامل من لوحة التحكم الخاصة بك.</p>
+        </div>
+        <div class="footer-meta">
+          <span id="footerSupportPhone">خدمة العملاء: 01001234567</span>
+          <span>
+            <a href="./privacy.html" style="text-decoration:underline">سياسة الخصوصية</a>
+            &nbsp;•&nbsp;
+            <a href="./terms.html" style="text-decoration:underline">شروط الاستخدام</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-over Cart & Checkout Drawer -->
+  <div class="overlay hidden" id="cartOverlay" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+      <div class="drawer-header">
+        <h2 id="cartDrawerTitle">سلة المشتريات</h2>
+        <button type="button" class="icon-close" id="closeCartBtn" aria-label="إغلاق السلة">✕</button>
+      </div>
+      <div class="drawer-body" id="cartDrawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- Modal Root (Store Menu / Zone Picker / Admin Forms / PIN Lock) -->
+  <div class="overlay hidden" id="modalOverlay" aria-hidden="true">
+    <div class="modal" id="modalCard" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="modalTitle"></h2>
+        <button type="button" class="icon-close" id="closeModalBtn" aria-label="إغلاق النافذة">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script src="./data.js"></script>
+  <script src="./cloud.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

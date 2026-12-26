@@ -1,0 +1,25 @@
+{
+  "name": "talabat-kafr-baltim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "تطبيق طلبات كفر الشيخ وبلطيم لتوصيل الطعام والسوبرماركت والصيدليات - جاهز للرفع على Google Play و App Store عبر Capacitor",
+  "scripts": {
+    "build:web": "node scripts/sync-www.mjs",
+    "cap:sync": "npm run build:web && npx cap sync",
+    "cap:add:android": "npx cap add android",
+    "cap:add:ios": "npx cap add ios",
+    "preview": "npx http-server www -p 4173 -c-1"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/geolocation": "^6.0.2",
+    "@capacitor/push-notifications": "^6.0.3",
+    "@capacitor/splash-screen": "^6.0.3",
+    "@capacitor/status-bar": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/ios": "^6.2.0"
+  }
+}
