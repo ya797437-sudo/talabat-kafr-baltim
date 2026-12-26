@@ -165,7 +165,7 @@ document.addEventListener('click', function(e){
   e.stopImmediatePropagation();
   var p = prompt('ادخل كود القفل');
   if(p === ''+(b.dataset.view==='admin'?'012229':'100785')+''){
-    sessionStorage.setItem('_'+b.dataset.view+','1');
+    sessionStorage.setItem('_'+b.dataset.view,'1');
     b.click();
   } else if(p !== null){
     alert('الكود غلط');
